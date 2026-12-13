@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analisador de Paridade</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/x-icon" href="imagens/images.png">
+ 
+  <style>
+    
+  </style>
+</head>
+<body id="app-body" class="min-h-screen flex flex-col justify-between py-6 px-4 sm:py-10 sm:px-8">
+
+  <div class="max-w-3xl w-full mx-auto space-y-6 sm:space-y-8">
+
+    <header class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-slate-200 chrome-border transition-colors duration-500">
+      <div>
+        <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-400 chrome-muted transition-colors duration-500">
+          Aritmética &amp; Teoria dos Números
+        </p>
+        <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 chrome-title mt-1 transition-colors duration-500">
+          Analisador de Paridade
+        </h1>
+      </div>
+
+      <div class="flex items-center gap-2 text-xs font-medium">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-100 text-blue-900 border border-blue-200">
+          <span class="w-2 h-2 rounded-full bg-blue-600"></span>
+          Par &rarr; Azul
+        </span>
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-orange-100 text-orange-900 border border-orange-200">
+          <span class="w-2 h-2 rounded-full bg-orange-600"></span>
+          Ímpar &rarr; Laranja
+        </span>
+      </div>
+    </header>
+
+    <main class="space-y-6">
+
+      <section aria-labelledby="form-section-title" class="surface-card rounded-2xl p-6 sm:p-8 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+          <div>
+            <h2 id="form-section-title" class="text-base font-semibold text-slate-900">
+              Introduzir Número Inteiro
+            </h2>
+            <p class="text-xs text-slate-500 mt-0.5">
+              Aceita números inteiros positivos, negativos ou zero (ex.: -4, 0, 17, 42).
+            </p>
+          </div>
+          <button
+            id="btn-reset-all"
+            type="button"
+            class="self-start sm:self-auto text-xs font-medium text-slate-600 hover:text-slate-900 px-3.5 py-2 rounded-lg border border-slate-200 hover:border-slate-400 bg-white transition cursor-pointer"
+          >
+            Repor Estado
+          </button>
+        </div>
+
+        <form id="parity-form" novalidate class="space-y-4">
+          <div>
+            <label for="number-input" class="block text-xs font-medium uppercase tracking-wider text-slate-600 mb-2">
+              Valor Numérico
+            </label>
+
+            <div class="flex flex-col sm:flex-row gap-3">
+              <div class="relative flex-1">
+                <input
+                  id="number-input"
+                  name="numberInput"
+                  type="text"
+                  inputmode="numeric"
+                  autocomplete="off"
+                  spellcheck="false"
+                  required
+                  aria-describedby="input-help input-error"
+                  aria-invalid="false"
+                  placeholder="Escreva um número inteiro..."
+                  class="w-full font-mono-code text-lg sm:text-xl font-medium px-4 py-3.5 rounded-xl border border-slate-300 bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900/15 focus:border-slate-900 transition"
+                >
+                <button
+                  id="btn-clear-input"
+                  type="button"
+                  aria-label="Limpar campo numérico"
+                  class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-xs font-medium text-slate-400 hover:text-slate-700 px-2 py-1 rounded-md hover:bg-slate-100 transition cursor-pointer"
+                >
+                  Limpar
+                </button>
+              </div>
+
+              <button
+                id="btn-submit"
+                type="submit"
+                class="px-6 py-3.5 rounded-xl bg-slate-900 text-white text-sm font-semibold tracking-wide hover:bg-slate-800 active:scale-[0.99] transition cursor-pointer shadow-sm"
+              >
+                Verificar Número
+              </button>
+            </div>
+
+            <p id="input-help" class="sr-only">
+              Prima Enter ou clique em Verificar Número para determinar se o número inteiro é par ou ímpar.
+            </p>
+          </div>
+
+          <div
+            id="input-error"
+            role="alert"
+            aria-live="assertive"
+            class="hidden rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-900 flex items-start gap-2.5"
+          >
+            <svg class="w-5 h-5 text-red-600 shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-8-5a.75.75 0 01.75.75v4.5a.75.75 0 01-1.5 0v-4.5A.75.75 0 0110 5zm0 10a1 1 0 100-2 1 1 0 000 2z" clip-rule="evenodd" />
+            </svg>
+            <div>
+              <p id="error-title" class="font-semibold text-red-950">Entrada inválida</p>
+              <p id="error-detail" class="text-xs text-red-800 mt-0.5"></p>
+            </div>
+          </div>
+
+          <div class="pt-2 border-t border-slate-100 flex flex-wrap items-center gap-2">
+            <span class="text-[11px] font-medium uppercase tracking-wider text-slate-400 mr-1">
+              Testes rápidos:
+            </span>
+            <button type="button" data-sample="random" class="sample-btn text-xs font-medium px-3 py-1.5 rounded-lg bg-slate-100 text-slate-800 hover:bg-slate-900 hover:text-white transition cursor-pointer">
+              Exemplo Aleatório
+            </button>
+            <button type="button" data-sample="0" class="sample-btn font-mono-code text-xs px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-700 hover:border-slate-900 transition cursor-pointer">
+              0
+            </button>
+            <button type="button" data-sample="8" class="sample-btn font-mono-code text-xs px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-700 hover:border-slate-900 transition cursor-pointer">
+              8
+            </button>
+            <button type="button" data-sample="15" class="sample-btn font-mono-code text-xs px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-700 hover:border-slate-900 transition cursor-pointer">
+              15
+            </button>
+            <button type="button" data-sample="-6" class="sample-btn font-mono-code text-xs px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-700 hover:border-slate-900 transition cursor-pointer">
+              -6
+            </button>
+            <button type="button" data-sample="-13" class="sample-btn font-mono-code text-xs px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-700 hover:border-slate-900 transition cursor-pointer">
+              -13
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <section
+        id="result-section"
+        aria-live="polite"
+        aria-atomic="true"
+        class="hidden surface-card rounded-2xl p-6 sm:p-8 shadow-sm space-y-6"
+      >
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-100">
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-400">
+              Classificação de Paridade
+            </span>
+            <div class="flex flex-wrap items-baseline gap-3 mt-1.5">
+              <span id="result-number" class="font-mono-code text-3xl sm:text-4xl font-bold text-slate-900">
+                0
+              </span>
+              <span id="result-badge" class="inline-flex items-center px-3.5 py-1 rounded-full text-xs sm:text-sm font-bold uppercase tracking-wider">
+                NÚMERO PAR
+              </span>
+            </div>
+          </div>
+
+          <p id="result-summary" class="text-sm text-slate-600 max-w-sm leading-relaxed"></p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+          <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-4">
+            <span class="block text-[11px] uppercase tracking-wider text-slate-400">Resto (n % 2)</span>
+            <span id="math-modulo" class="font-mono-code text-sm sm:text-base font-semibold text-slate-900 mt-1 block"></span>
+          </div>
+
+          <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-4">
+            <span class="block text-[11px] uppercase tracking-wider text-slate-400">Divisão Inteira</span>
+            <span id="math-division" class="font-mono-code text-sm sm:text-base font-semibold text-slate-900 mt-1 block"></span>
+          </div>
+
+          <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-4">
+            <span class="block text-[11px] uppercase tracking-wider text-slate-400">Forma Algébrica</span>
+            <span id="math-algebraic" class="font-mono-code text-sm sm:text-base font-semibold text-slate-900 mt-1 block"></span>
+          </div>
+        </div>
+
+        <div class="rounded-xl border border-slate-200/80 bg-slate-50/60 p-4 sm:p-5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-600">
+              Agrupamento Visual em Pares
+            </h3>
+            <span id="visual-caption" class="font-mono-code text-xs text-slate-500"></span>
+          </div>
+          <div id="pairs-canvas" class="flex flex-wrap items-center gap-2.5 min-h-[42px]"></div>
+        </div>
+      </section>
+
+      <section aria-labelledby="history-heading" class="surface-card rounded-2xl p-6 shadow-sm space-y-4">
+        <div class="flex items-center justify-between gap-4">
+          <div class="flex items-center gap-2.5">
+            <h2 id="history-heading" class="text-xs font-semibold uppercase tracking-wider text-slate-700">
+              Histórico Recente da Sessão
+            </h2>
+            <span id="history-count" class="font-mono-code text-xs px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">
+              0
+            </span>
+          </div>
+
+          <button
+            id="btn-clear-history"
+            type="button"
+            disabled
+            class="text-xs font-medium text-slate-500 hover:text-slate-900 disabled:opacity-40 disabled:pointer-events-none transition cursor-pointer"
+          >
+            Limpar Histórico
+          </button>
+        </div>
+
+        <div id="history-container" class="flex flex-wrap gap-2">
+          <p class="text-xs text-slate-400 py-1">
+            Ainda não foram verificados números nesta sessão.
+          </p>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <footer class="max-w-3xl w-full mx-auto mt-10 pt-5 border-t border-slate-200 chrome-border flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400 chrome-muted transition-colors duration-500">
+    <span>Analisador de Paridade &bull; HTML5, CSS3 &amp; JavaScript</span>
+    <span>Validação rigorosa de entradas e saídas</span>
+  </footer>
+
+  <script>
+    'use strict';
+
+    (() => {
+      const dom = {
+        body: document.getElementById('app-body'),
+        form: document.getElementById('parity-form'),
+        input: document.getElementById('number-input'),
+        btnClearInput: document.getElementById('btn-clear-input'),
+        btnResetAll: document.getElementById('btn-reset-all'),
+        errorBox: document.getElementById('input-error'),
+        errorTitle: document.getElementById('error-title'),
+        errorDetail: document.getElementById('error-detail'),
+        resultSection: document.getElementById('result-section'),
+        resultNumber: document.getElementById('result-number'),
+        resultBadge: document.getElementById('result-badge'),
+        resultSummary: document.getElementById('result-summary'),
+        mathModulo: document.getElementById('math-modulo'),
+        mathDivision: document.getElementById('math-division'),
+        mathAlgebraic: document.getElementById('math-algebraic'),
+        visualCaption: document.getElementById('visual-caption'),
+        pairsCanvas: document.getElementById('pairs-canvas'),
+        historyCount: document.getElementById('history-count'),
+        historyContainer: document.getElementById('history-container'),
+        btnClearHistory: document.getElementById('btn-clear-history'),
+        sampleButtons: document.querySelectorAll('.sample-btn')
+      };
+
+      const state = {
+        history: [],
+        maxHistoryItems: 12
+      };
+
+      function formatIntegerPT(num) {
+        return Object.is(num, -0) ? '0' : num.toLocaleString('pt-PT');
+      }
+
+      function clearElementChildren(element) {
+        while (element.firstChild) {
+          element.removeChild(element.firstChild);
+        }
+      }
+
+      function validateInput(rawValue) {
+        if (typeof rawValue !== 'string') {
+          return {
+            valid: false,
+            title: 'Tipo de dados inválido',
+            detail: 'O valor fornecido não pôde ser interpretado como texto.'
+          };
+        }
+
+        const trimmed = rawValue.trim();
+
+        if (trimmed.length === 0) {
+          return {
+            valid: false,
+            title: 'Campo obrigatório vazio',
+            detail: 'Introduza um número inteiro antes de submeter o formulário.'
+          };
+        }
+
+        if (/^[+-]?\d+[.,]\d+$/.test(trimmed)) {
+          return {
+            valid: false,
+            title: 'Número decimal detetado',
+            detail: 'Os conceitos de par e ímpar aplicam-se exclusivamente a números inteiros (sem casas decimais).'
+          };
+        }
+
+        if (!/^[+-]?\d+$/.test(trimmed)) {
+          return {
+            valid: false,
+            title: 'Caracteres não numéricos',
+            detail: 'Introduza apenas dígitos inteiros (0 a 9) e, opcionalmente, um sinal de + ou - no início.'
+          };
+        }
+
+        const parsed = Number(trimmed);
+
+        if (!Number.isFinite(parsed) || !Number.isInteger(parsed)) {
+          return {
+            valid: false,
+            title: 'Valor numérico inválido',
+            detail: 'Não foi possível converter a entrada num número inteiro válido.'
+          };
+        }
+
+        if (!Number.isSafeInteger(parsed)) {
+          return {
+            valid: false,
+            title: 'Número fora do limite de precisão segura',
+            detail: `Introduza um inteiro entre ${Number.MIN_SAFE_INTEGER.toLocaleString('pt-PT')} e ${Number.MAX_SAFE_INTEGER.toLocaleString('pt-PT')}.`
+          };
+        }
+
+        const normalized = parsed === 0 ? 0 : parsed;
+
+        return {
+          valid: true,
+          value: normalized
+        };
+      }
+
+      function analyzeParity(n) {
+        const absRemainder = Math.abs(n % 2);
+        const isEven = absRemainder === 0;
+        const k = isEven ? n / 2 : (n - 1) / 2;
+        const quotient = Math.trunc(n / 2);
+
+        return {
+          number: n,
+          isEven,
+          label: isEven ? 'PAR' : 'ÍMPAR',
+          remainder: n % 2,
+          absRemainder,
+          quotient,
+          k: k === 0 ? 0 : k
+        };
+      }
+
+      function validateOutput(output) {
+        if (!output || typeof output !== 'object') return false;
+        if (!Number.isSafeInteger(output.number)) return false;
+        if (typeof output.isEven !== 'boolean') return false;
+        if (output.label !== 'PAR' && output.label !== 'ÍMPAR') return false;
+        if (output.absRemainder !== 0 && output.absRemainder !== 1) return false;
+        if (!Number.isSafeInteger(output.quotient)) return false;
+        if (!Number.isSafeInteger(output.k)) return false;
+        return true;
+      }
+
+      function setPageTheme(theme) {
+        dom.body.classList.remove('theme-even', 'theme-odd');
+        if (theme === 'even') {
+          dom.body.classList.add('theme-even');
+        } else if (theme === 'odd') {
+          dom.body.classList.add('theme-odd');
+        }
+      }
+
+      function showValidationError(title, detail) {
+        setPageTheme('neutral');
+        dom.resultSection.classList.add('hidden');
+
+        dom.input.setAttribute('aria-invalid', 'true');
+        dom.input.classList.remove('border-slate-300', 'focus:border-slate-900');
+        dom.input.classList.add('border-red-500', 'focus:border-red-600');
+
+        dom.errorTitle.textContent = title;
+        dom.errorDetail.textContent = detail;
+        dom.errorBox.classList.remove('hidden');
+
+        dom.input.classList.remove('animate-shake');
+        void dom.input.offsetWidth;
+        dom.input.classList.add('animate-shake');
+        dom.input.focus();
+      }
+
+      function clearValidationError() {
+        dom.input.setAttribute('aria-invalid', 'false');
+        dom.input.classList.remove('border-red-500', 'focus:border-red-600', 'animate-shake');
+        dom.input.classList.add('border-slate-300', 'focus:border-slate-900');
+        dom.errorBox.classList.add('hidden');
+      }
+
+      function renderPairsVisual(n, isEven) {
+        const absVal = Math.abs(n);
+        clearElementChildren(dom.pairsCanvas);
+
+        if (absVal === 0) {
+          dom.visualCaption.textContent = '0 unidades (conjunto vazio)';
+          const emptyNote = document.createElement('span');
+          emptyNote.className = 'text-xs text-slate-500 italic';
+          emptyNote.textContent = 'Zero não possui unidades isoladas, sendo divisível por 2 (0 ÷ 2 = 0).';
+          dom.pairsCanvas.appendChild(emptyNote);
+          return;
+        }
+
+        if (absVal > 20) {
+          dom.visualCaption.textContent = `${formatIntegerPT(absVal)} unidades`;
+          const pairsCount = Math.floor(absVal / 2);
+          const summary = document.createElement('p');
+          summary.className = 'text-xs text-slate-600 leading-relaxed';
+          summary.textContent = isEven
+            ? `O valor absoluto (${formatIntegerPT(absVal)}) forma exatamente ${formatIntegerPT(pairsCount)} pares completos, sem nenhuma unidade sobrante.`
+            : `O valor absoluto (${formatIntegerPT(absVal)}) forma ${formatIntegerPT(pairsCount)} pares completos e deixa exatamente 1 unidade isolada sem par.`;
+          dom.pairsCanvas.appendChild(summary);
+          return;
+        }
+
+        const completePairs = Math.floor(absVal / 2);
+        const hasLeftover = absVal % 2 === 1;
+        dom.visualCaption.textContent = hasLeftover
+          ? `${completePairs} ${completePairs === 1 ? 'par' : 'pares'} + 1 unidade`
+          : `${completePairs} ${completePairs === 1 ? 'par completo' : 'pares completos'}`;
+
+        const dotTone = isEven ? 'bg-blue-600' : 'bg-orange-500';
+
+        for (let i = 0; i < completePairs; i++) {
+          const group = document.createElement('div');
+          group.className = 'inline-flex items-center gap-1.5 p-1.5 rounded-lg bg-white border border-slate-200';
+          group.title = `Par ${i + 1}`;
+
+          for (let j = 0; j < 2; j++) {
+            const dot = document.createElement('span');
+            dot.className = `pair-unit w-3.5 h-3.5 rounded-full ${dotTone}`;
+            group.appendChild(dot);
+          }
+          dom.pairsCanvas.appendChild(group);
+        }
+
+        if (hasLeftover) {
+          const singleWrapper = document.createElement('div');
+          singleWrapper.className = 'inline-flex items-center gap-1.5 px-2 py-1.5 rounded-lg bg-orange-100 border border-orange-300';
+          singleWrapper.title = 'Unidade sem par (resto 1)';
+
+          const dot = document.createElement('span');
+          dot.className = 'pair-unit w-3.5 h-3.5 rounded-full bg-orange-600 ring-2 ring-orange-300';
+
+          const tag = document.createElement('span');
+          tag.className = 'font-mono-code text-[10px] font-bold text-orange-900';
+          tag.textContent = '+1';
+
+          singleWrapper.appendChild(dot);
+          singleWrapper.appendChild(tag);
+          dom.pairsCanvas.appendChild(singleWrapper);
+        }
+      }
+
+      function renderResult(result) {
+        if (!validateOutput(result)) {
+          showValidationError(
+            'Erro interno de validação',
+            'Os dados calculados não passaram na verificação de integridade.'
+          );
+          return;
+        }
+
+        clearValidationError();
+        setPageTheme(result.isEven ? 'even' : 'odd');
+
+        const formattedNum = formatIntegerPT(result.number);
+        const formattedK = formatIntegerPT(result.k);
+        const formattedQuotient = formatIntegerPT(result.quotient);
+        const signedRem = result.remainder === 0 ? 0 : result.remainder;
+
+        dom.resultNumber.textContent = formattedNum;
+
+        if (result.isEven) {
+          dom.resultBadge.textContent = 'NÚMERO PAR';
+          dom.resultBadge.className = 'inline-flex items-center px-3.5 py-1 rounded-full text-xs sm:text-sm font-bold uppercase tracking-wider bg-blue-100 text-blue-900 border border-blue-200';
+          dom.resultSummary.textContent = `O número ${formattedNum} é par porque é múltiplo de 2 e a sua divisão por 2 tem resto zero.`;
+        } else {
+          dom.resultBadge.textContent = 'NÚMERO ÍMPAR';
+          dom.resultBadge.className = 'inline-flex items-center px-3.5 py-1 rounded-full text-xs sm:text-sm font-bold uppercase tracking-wider bg-orange-100 text-orange-900 border border-orange-200';
+          dom.resultSummary.textContent = `O número ${formattedNum} é ímpar porque não é divisível exatamente por 2, deixando resto 1.`;
+        }
+
+        dom.mathModulo.textContent = `${formattedNum} % 2 === ${signedRem}`;
+        dom.mathDivision.textContent = `${formattedNum} ÷ 2 = ${formattedQuotient} (resto ${signedRem})`;
+        dom.mathAlgebraic.textContent = result.isEven
+          ? `2k = 2 × (${formattedK})`
+          : `2k + 1 = 2 × (${formattedK}) + 1`;
+
+        renderPairsVisual(result.number, result.isEven);
+
+        dom.resultSection.classList.remove('hidden', 'animate-result');
+        void dom.resultSection.offsetWidth;
+        dom.resultSection.classList.add('animate-result');
+      }
+
+      function pushHistory(result) {
+        state.history.unshift({
+          number: result.number,
+          isEven: result.isEven,
+          label: result.label
+        });
+
+        if (state.history.length > state.maxHistoryItems) {
+          state.history.pop();
+        }
+
+        renderHistory();
+      }
+
+      function renderHistory() {
+        dom.historyCount.textContent = String(state.history.length);
+        dom.btnClearHistory.disabled = state.history.length === 0;
+        clearElementChildren(dom.historyContainer);
+
+        if (state.history.length === 0) {
+          const emptyMsg = document.createElement('p');
+          emptyMsg.className = 'text-xs text-slate-400 py-1';
+          emptyMsg.textContent = 'Ainda não foram verificados números nesta sessão.';
+          dom.historyContainer.appendChild(emptyMsg);
+          return;
+        }
+
+        state.history.forEach((item) => {
+          const chip = document.createElement('button');
+          chip.type = 'button';
+          chip.title = `Reavaliar ${formatIntegerPT(item.number)} (${item.label})`;
+          chip.className = item.isEven
+            ? 'inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-blue-200 bg-blue-50/90 text-blue-950 hover:bg-blue-100 transition cursor-pointer'
+            : 'inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-orange-200 bg-orange-50/90 text-orange-950 hover:bg-orange-100 transition cursor-pointer';
+
+          const numSpan = document.createElement('span');
+          numSpan.className = 'font-mono-code text-xs font-semibold';
+          numSpan.textContent = formatIntegerPT(item.number);
+
+          const tagSpan = document.createElement('span');
+          tagSpan.className = 'text-[10px] font-bold uppercase tracking-wider opacity-75';
+          tagSpan.textContent = item.label;
+
+          chip.appendChild(numSpan);
+          chip.appendChild(tagSpan);
+
+          chip.addEventListener('click', () => {
+            dom.input.value = String(item.number);
+            toggleClearButton();
+            processValue(String(item.number), false);
+          });
+
+          dom.historyContainer.appendChild(chip);
+        });
+      }
+
+      function processValue(rawValue, recordInHistory = true) {
+        const validation = validateInput(rawValue);
+
+        if (!validation.valid) {
+          showValidationError(validation.title, validation.detail);
+          return;
+        }
+
+        const analysis = analyzeParity(validation.value);
+        renderResult(analysis);
+
+        if (recordInHistory) {
+          pushHistory(analysis);
+        }
+      }
+
+      function toggleClearButton() {
+        if (dom.input.value.length > 0) {
+          dom.btnClearInput.classList.remove('hidden');
+        } else {
+          dom.btnClearInput.classList.add('hidden');
+        }
+      }
+
+      function resetInterface() {
+        dom.input.value = '';
+        toggleClearButton();
+        clearValidationError();
+        setPageTheme('neutral');
+        dom.resultSection.classList.add('hidden');
+        dom.input.focus();
+      }
+
+      dom.form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        processValue(dom.input.value, true);
+      });
+
+      dom.input.addEventListener('input', () => {
+        toggleClearButton();
+        if (!dom.errorBox.classList.contains('hidden')) {
+          clearValidationError();
+        }
+      });
+
+      dom.btnClearInput.addEventListener('click', () => {
+        dom.input.value = '';
+        toggleClearButton();
+        clearValidationError();
+        setPageTheme('neutral');
+        dom.resultSection.classList.add('hidden');
+        dom.input.focus();
+      });
+
+      dom.btnResetAll.addEventListener('click', resetInterface);
+
+      dom.btnClearHistory.addEventListener('click', () => {
+        state.history = [];
+        renderHistory();
+      });
+
+      dom.sampleButtons.forEach((button) => {
+        button.addEventListener('click', () => {
+          const sample = button.getAttribute('data-sample');
+          const valueToUse = sample === 'random'
+            ? String(Math.floor(Math.random() * 201) - 100)
+            : sample;
+
+          dom.input.value = valueToUse;
+          toggleClearButton();
+          processValue(valueToUse, true);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

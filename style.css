@@ -1,0 +1,94 @@
+:root {
+      --bg-page: #f8fafc;
+      --bg-accent: #f1f5f9;
+      --text-main: #0f172a;
+      --card-bg: rgba(255, 255, 255, 0.96);
+      --card-border: rgba(226, 232, 240, 0.95);
+      --transition-duration: 0.6s;
+    }
+
+    body.theme-even {
+      --bg-page: #1d4ed8;
+      --bg-accent: #1e3a8a;
+      --card-bg: rgba(255, 255, 255, 0.98);
+      --card-border: rgba(191, 219, 254, 0.85);
+    }
+
+    body.theme-odd {
+      --bg-page: #ea580c;
+      --bg-accent: #9a3412;
+      --card-bg: rgba(255, 255, 255, 0.98);
+      --card-border: rgba(254, 215, 170, 0.85);
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      background-image: radial-gradient(circle at top right, var(--bg-accent), transparent 65%);
+      color: var(--text-main);
+      transition: background-color var(--transition-duration) cubic-bezier(0.22, 1, 0.36, 1),
+                  color 0.3s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .surface-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: border-color 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    body.theme-even .chrome-title,
+    body.theme-odd .chrome-title {
+      color: rgba(255, 255, 255, 0.96);
+    }
+
+    body.theme-even .chrome-muted,
+    body.theme-odd .chrome-muted {
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    body.theme-even .chrome-border,
+    body.theme-odd .chrome-border {
+      border-color: rgba(255, 255, 255, 0.24);
+    }
+
+    @keyframes popReveal {
+      0% {
+        opacity: 0;
+        transform: translateY(10px) scale(0.985);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .animate-result {
+      animation: popReveal 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes shakeInput {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      50% { transform: translateX(5px); }
+      75% { transform: translateX(-3px); }
+    }
+
+    .animate-shake {
+      animation: shakeInput 0.32s ease;
+    }
+
+    .pair-unit {
+      transition: transform 0.2s ease;
+    }
+
+    .pair-unit:hover {
+      transform: scale(1.15);
+    }
